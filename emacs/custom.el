@@ -20,20 +20,16 @@
  '(custom-enabled-themes '(modus-vivendi-tinted))
  '(dired-dwim-target 'dired-dwim-target-next)
  '(display-line-numbers t)
- '(evil-default-state 'insert t)
+ '(evil-default-state 'insert)
  '(gmm-tool-bar-style 'gnome t)
  '(gud-pdb-command-name "/C2/conda/envs/aux/bin/python3 -m pdb")
  '(indent-tabs-mode nil)
  '(inhibit-startup-screen t)
  '(line-move-visual nil)
  '(mode-require-final-newline t)
-<<<<<<< Updated upstream
- '(package-selected-packages nil)
-=======
  '(package-selected-packages
    '(avy clang-format cmake-mode company flycheck lsp-mode magit
          orderless rust-mode typescript-mode vertico))
->>>>>>> Stashed changes
  '(python-fill-docstring-style 'pep-257)
  '(python-indent-def-block-scale 4)
  '(python-indent-guess-indent-offset nil)
