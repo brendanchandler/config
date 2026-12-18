@@ -12,6 +12,7 @@ export GOPATH=~/src/go
 export PATH="$HOME/bin/${PATH:+:$PATH}"
 export PATH="$HOME/.local/bin${PATH:+:$PATH}"
 export PATH="$HOME/opt/node/bin${PATH:+:$PATH}"
+export PATH="$GOPATH/bin${PATH:+:$PATH}"
 export COLORTERM=truecolor
 
 export PKG_CONFIG_PATH=${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}$HOME/lib/pkgconfig/:$HOME/lib64/pkgconfig
