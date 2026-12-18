@@ -1,9 +1,9 @@
+;; -*- lexical-binding: t; -*-
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(avy-all-windows nil)
  '(backup-directory-alist '((".*" . "~/emacs-backup")))
  '(c-basic-offset 4)
  '(c-default-style "stroustrup")
@@ -20,7 +20,6 @@
  '(custom-enabled-themes '(modus-operandi-tinted))
  '(dired-dwim-target 'dired-dwim-target-next)
  '(display-line-numbers t)
-;; '(evil-default-state 'emacs)
  '(gmm-tool-bar-style 'gnome t)
  '(gud-pdb-command-name "/C2/conda/envs/aux/bin/python3 -m pdb")
  '(indent-tabs-mode nil)
@@ -28,14 +27,15 @@
  '(line-move-visual nil)
  '(mode-require-final-newline t)
  '(package-selected-packages
-   '(adoc-mode avy clang-format clipetty company flycheck go-mode
-               lsp-mode magit orderless rust-mode vertico))
+   '(adoc-mode clang-format clipetty company evil evil-collection flycheck
+               ghostel go-mode lsp-mode magit orderless rust-mode vertico))
  '(python-fill-docstring-style 'pep-257)
  '(python-indent-def-block-scale 4)
  '(python-indent-guess-indent-offset nil)
  '(python-indent-guess-indent-offset-verbose nil)
  '(require-final-newline t)
  '(show-paren-style 'parenthesis)
+ '(tab-always-indent nil nil nil "Customized with use-package emacs")
  '(tab-width 4)
  '(tool-bar-mode nil)
  '(xterm-mouse-mode t))

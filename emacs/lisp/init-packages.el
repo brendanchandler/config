@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; init-packages.el --- elisp for loading and configuring Emacs plugins
 ;;
 ;; Author: Brendan Chandler <bchandler@anl.gov>
@@ -11,32 +13,8 @@
 ;;
 ;;; Code:
 
-;; Keymaps
-(define-prefix-command 'filesystem-map)
-(define-key global-map (kbd "C-c C-f") filesystem-map)
-
-(define-prefix-command 'search-map)
-(define-key global-map (kbd "C-c C-j") search-map)
-
-(define-prefix-command 'o-map)
-(define-key global-map (kbd "C-o") o-map)
-
-;; Window Movement Keys
-(define-minor-mode bren-mode
-  "Minor mode for window movement keybindings."
-  :lighter " Bren"
-  :init-value t
-  :keymap (let ((map (make-sparse-keymap)))
-            (define-key map (kbd "M-h") 'windmove-left)
-            (define-key map (kbd "M-l") 'windmove-right)
-            (define-key map (kbd "M-j") 'windmove-down)
-            (define-key map (kbd "M-k") 'windmove-up)
-            map))
-(bren-mode 1)
-
 ;; Common Keybinding Prefixes:
 ;; C-c f :: file related operations
-;; C-c s :: searching
 (use-package emacs
   :ensure nil
   :bind (("C-c f t" . (lambda () (interactive)
@@ -47,22 +25,13 @@
 			(find-file "/ssh:bchandler@voltctl:/home/helios/BCHANDLER/")))
 	 ("C-c f i" . (lambda () (interactive)
 			(find-file user-init-file)))
-	 ("C-c c f r" . (lambda () (interactive)
-			  (load-file user-init-file)))
-	 ("C-o e" . hippie-expand)
-	 ("M-i" . imenu)
-     ("C-j" . duplicate-dwim)
-	 ("C-x C-o" . tab-next)
-	 ("M-e" . forward-to-word)
+	 ("C-c f r" . recentf)
+	 ("C-c t" . insert-timestamp)
 	 ("C-x C-b" . ibuffer)
-     ("C-c f r" . recentf)
-	 ("M-n" . move-line-down)
-	 ("M-p" . move-line-up)
-     ("C-c t" . insert-timestamp)
-     ("C-," . hs-hide-block)
-     ("C-." . hs-show-block)
-     ("C-<" . hs-hide-all)
-     ("C->" . hs-show-all) 
+	 ("M-h" . windmove-left)
+	 ("M-l" . windmove-right)
+	 ("M-j" . windmove-down)
+	 ("M-k" . windmove-up)
 	 )
   :custom
   (column-number-mode t)
@@ -171,7 +140,6 @@
     "-o ControlPath=/tmp/ssh-ControlPath-%%r@%%h:%%p "
     "-o ControlMaster=auto -o ControlPersist=60")))
 
-
 (use-package clang-format
   :ensure t
   :config
@@ -204,20 +172,13 @@
   (when (file-exists-p site-config-file)
       (load site-config-file)))
 
-(use-package avy
-  :ensure t
-  :bind ("M-o" . avy-goto-char))
-
-(use-package company
-  :ensure t
-  :hook (prog-mode . company-mode))
-
 (use-package markdown-mode
   :ensure t
   :mode ("README\\.md\\'" . gfm-mode)
   :init (setq markdown-command "pandoc")
   :bind (:map markdown-mode-map
               ("C-c C-L" . bc/markdown-insert-file-link)))
+
 (use-package which-key
   :ensure t
   :init
@@ -247,20 +208,22 @@
   :hook (prog-mode . hs-minor-mode)
   :ensure t)
 
-;; (use-package evil
-  ;; :ensure t
-  ;; :init
-  ;; (setq evil-default-state 'emacs)
-  ;; :config
-  ;; (evil-mode 1)
-  ;; (evil-set-initial-state 'dired-mode 'emacs)
-  ;; (evil-set-initial-state 'grep-mode 'emacs)
-  ;; (evil-set-initial-state 'org-mode 'emacs)
-  ;; (evil-set-initial-state 'org-agenda-mode 'emacs)
-  ;; (add-hook 'prog-mode-hook
-            ;; (lambda ()
-              ;; (evil-local-mode 1)
-              ;; (evil-normal-state))))
+(use-package evil
+  :ensure t
+  :demand t
+  :init
+  (setq evil-want-integration t)
+  (setq evil-want-keybinding nil)
+  (setq evil-undo-system 'undo-redo)
+  (setq-default evil-symbol-word-search t)
+  :config
+  (evil-mode 1))
+
+(use-package evil-collection
+  :after evil
+  :ensure t
+  :config
+  (evil-collection-init))
 
 (use-package lsp-mode
   :ensure t
@@ -268,7 +231,10 @@
   ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
   (setq lsp-keymap-prefix "C-c l")
   :hook (;; replace XXX-mode with concrete major-mode(e. g. python-mode)
-         (cc-mode . lsp)
+         (c++-mode . lsp)
+         (c-mode . lsp)
+         (python-mode . lsp)
+         (rust-mode . lsp)
          ;; if you want which-key integration
          (lsp-mode . lsp-enable-which-key-integration))
   :commands lsp)

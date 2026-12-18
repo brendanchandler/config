@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; custom-functions.el --- Custom functions for my emacs usage
 
 ;; Author: Brendan Chandler <bchandler@anl.gov>
@@ -135,7 +137,8 @@
 
 ;; Treat underscores as part of a word, not a word separator.
 ;; Lets evil * and other movement keys work as expected
-(modify-syntax-entry ?_ "w")
+(add-hook 'prog-mode-hook
+          (lambda () (modify-syntax-entry ?_ "w")))
 
 (defun insert-timestamp ()
   "Insert a timestamp at point, like 2025.02.16 10:35."

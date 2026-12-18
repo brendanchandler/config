@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; Site specific configuration, e.g. at home or work you can have
 ;; different versions of this file.
 

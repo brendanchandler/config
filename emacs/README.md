@@ -28,7 +28,7 @@ The configuration provides:
 - centralized auto-save files;
 - TRAMP SSH behavior;
 - completion with Vertico and Orderless;
-- Evil, Which Key, Avy, and Company;
+- Evil, Evil Collection, and Which Key;
 - Magit;
 - C/C++ formatting with clang-format;
 - LSP and Flycheck support;
